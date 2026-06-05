@@ -1,0 +1,347 @@
+===========================================================================
+  Phase 4 Teacher Evaluation claude — clip_01 (1424 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 14804
+  Supported claims:       14140
+  Grounding rate:         95.5%
+  Hallucination rate:     4.5%
+  Sample unsupported claims:
+    clip_01_P10 W000: tta=10.8 (approximately 10.8 seconds)
+    clip_01_P101 W002: zone=roadway (roadway)
+    clip_01_P101 W002: tta=36.6 (approximately 36.6 seconds)
+    clip_01_P101 W005: vehicle_class=car (car)
+    clip_01_P101 W006: tta=0.9 (approximately 0.9 seconds)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     670
+  Consistency score:      0.872
+  Instability count:      1 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.681 p25=0.843 med=0.88 p75=0.908 max=0.959
+
+--- 3. Safety Relevance ---
+  Safety coverage:        92.7%
+    ✗ close_vehicle             411/666 (62%)
+    ⚠ zone_change               115/134 (86%)
+    ✓ approaching_vehicle       601/609 (99%)
+    ✓ with_others               847/850 (100%)
+    ✓ decelerating              376/377 (100%)
+    ✓ accelerating              418/419 (100%)
+    ✓ has_closing_rate          468/468 (100%)
+    ✓ on_crosswalk              382/382 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    95.7%
+  Full coverage windows:  1083/1424
+    ⚠ posture         1207/1424 (85%)
+    ✓ prior           1353/1424 (95%)
+    ✓ zone            1385/1424 (97%)
+    ✓ social          1388/1424 (98%)
+    ✓ vehicle         1419/1424 (100%)
+    ✓ speed           1423/1424 (100%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      1252
+  Contradictions found:   3
+  Contradiction rate:     0.24%
+    clip_01_P220 W014→W015: motion_contradiction — W1 says 'no stops' but W2 says 'stopped' without input support
+    clip_01_P459 W003→W004: motion_contradiction — W1 says 'no stops' but W2 says 'stopped' without input support
+    clip_01_P544 W009→W010: motion_contradiction — W1 says 'no stops' but W2 says 'stopped' without input support
+
+--- 7. Output Quality ---
+  Words per window:       min=49 avg=77 med=78 max=110
+  Sentence compliance:    1424/1424 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'therefore': 1055, 'despite': 885, 'meaning': 1050, 'because': 537}
+  Hallucination words:    0 violations
+
+
+===========================================================================
+  Phase 4 Teacher Evaluation claude — clip_02 (258 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 2671
+  Supported claims:       2566
+  Grounding rate:         96.1%
+  Hallucination rate:     3.9%
+  Sample unsupported claims:
+    clip_02_P101 W000: tta=16.4 (approximately 16.4 seconds)
+    clip_02_P101 W003: zone=roadway (roadway)
+    clip_02_P101 W003: tta=8.3 (approximately 8.3 seconds)
+    clip_02_P102 W000: tta=3.8 (approximately 3.8 seconds)
+    clip_02_P102 W005: zone=roadway (roadway)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     137
+  Consistency score:      0.871
+  Instability count:      1 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.699 p25=0.842 med=0.881 p75=0.91 max=0.967
+
+--- 3. Safety Relevance ---
+  Safety coverage:        88.0%
+    ✗ close_vehicle             44/102 (43%)
+    ⚠ zone_change               17/20 (85%)
+    ✓ approaching_vehicle       98/101 (97%)
+    ✓ accelerating              72/73 (99%)
+    ✓ decelerating              68/69 (99%)
+    ✓ with_others               68/69 (99%)
+    ✓ has_closing_rate          68/68 (100%)
+    ✓ on_crosswalk              56/56 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    94.9%
+  Full coverage windows:  185/258
+    ⚠ posture         219/258 (85%)
+    ✓ prior           241/258 (93%)
+    ✓ social          244/258 (95%)
+    ✓ zone            250/258 (97%)
+    ✓ vehicle         257/258 (100%)
+    ✓ speed           258/258 (100%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      223
+  Contradictions found:   1
+  Contradiction rate:     0.45%
+    clip_02_P135 W004→W005: motion_contradiction — W1 says 'no stops' but W2 says 'stopped' without input support
+
+--- 7. Output Quality ---
+  Words per window:       min=53 avg=76 med=77 max=111
+  Sentence compliance:    258/258 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'therefore': 193, 'despite': 170, 'meaning': 185, 'because': 94}
+  Hallucination words:    0 violations
+
+===========================================================================
+  Phase 4 Teacher Evaluation claude — clip_03 (150 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 1492
+  Supported claims:       1441
+  Grounding rate:         96.6%
+  Hallucination rate:     3.4%
+  Sample unsupported claims:
+    clip_03_P104 W000: zone=roadway (roadway)
+    clip_03_P104 W000: tta=3.5 (approximately 3.5 seconds)
+    clip_03_P104 W001: zone=roadway (roadway)
+    clip_03_P104 W001: tta=4.4 (approximately 4.4 seconds)
+    clip_03_P104 W002: tta=3.8 (approximately 3.8 seconds)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     61
+  Consistency score:      0.871
+  Instability count:      0 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.743 p25=0.847 med=0.882 p75=0.899 max=0.948
+
+--- 3. Safety Relevance ---
+  Safety coverage:        92.1%
+    ✗ close_vehicle             20/41 (49%)
+    ⚠ zone_change               12/16 (75%)
+    ✓ with_others               63/64 (98%)
+    ✓ approaching_vehicle       45/45 (100%)
+    ✓ has_closing_rate          34/34 (100%)
+    ✓ accelerating              42/42 (100%)
+    ✓ decelerating              48/48 (100%)
+    ✓ on_crosswalk              39/39 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    95.9%
+  Full coverage windows:  117/150
+    ⚠ posture         130/150 (87%)
+    ✓ prior           144/150 (96%)
+    ✓ zone            145/150 (97%)
+    ✓ social          145/150 (97%)
+    ✓ vehicle         149/150 (99%)
+    ✓ speed           150/150 (100%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      125
+  Contradictions found:   0
+  Contradiction rate:     0.00%
+
+--- 7. Output Quality ---
+  Words per window:       min=51 avg=77 med=77 max=101
+  Sentence compliance:    150/150 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'therefore': 112, 'because': 57, 'despite': 101, 'meaning': 108}
+  Hallucination words:    0 violations
+===========================================================================
+
+
+---- evaluation for gemini explanations on same metrices as claude ----
+
+===========================================================================
+  Phase 4 Teacher Evaluation Gemini — clip_01 (1424 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 15037
+  Supported claims:       14340
+  Grounding rate:         95.4%
+  Hallucination rate:     4.6%
+  Sample unsupported claims:
+    clip_01_P45 W001: zone=roadway (roadway)
+    clip_01_P45 W002: zone=roadway (roadway)
+    clip_01_P450 W000: tta=21.2 (approximately 21.2 seconds)
+    clip_01_P450 W001: zone=roadway (roadway)
+    clip_01_P452 W002: tta=15.8 (approximately 15.8 seconds)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     668
+  Consistency score:      0.871
+  Instability count:      4 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.666 p25=0.836 med=0.877 p75=0.913 max=0.978
+
+--- 3. Safety Relevance ---
+  Safety coverage:        96.4%
+    ⚠ zone_change               109/134 (81%)
+    ⚠ close_vehicle             570/666 (86%)
+    ✓ approaching_vehicle       593/609 (97%)
+    ✓ on_crosswalk              381/382 (100%)
+    ✓ accelerating              418/419 (100%)
+    ✓ decelerating              377/377 (100%)
+    ✓ has_closing_rate          468/468 (100%)
+    ✓ with_others               850/850 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    88.3%
+  Full coverage windows:  623/1424
+    ✗ posture         876/1424 (62%)
+    ⚠ social          1092/1424 (77%)
+    ✓ zone            1377/1424 (97%)
+    ✓ vehicle         1381/1424 (97%)
+    ✓ prior           1400/1424 (98%)
+    ✓ speed           1417/1424 (100%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      1252
+  Contradictions found:   0
+  Contradiction rate:     0.00%
+
+--- 7. Output Quality ---
+  Words per window:       min=39 avg=57 med=57 max=86
+  Sentence compliance:    1424/1424 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'because': 762, 'meaning': 757, 'therefore': 596, 'despite': 313}
+  Hallucination words:    0 violations
+
+===========================================================================
+  Phase 4 Teacher Evaluation Gemini — clip_02 (258 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 2649
+  Supported claims:       2541
+  Grounding rate:         95.9%
+  Hallucination rate:     4.1%
+  Sample unsupported claims:
+    clip_02_P17 W009: tta=1.8 (approximately 1.8 seconds)
+    clip_02_P17 W010: tta=2.6 (approximately 2.6 seconds)
+    clip_02_P17 W011: tta=2.5 (approximately 2.5 seconds)
+    clip_02_P17 W013: zone=roadway (roadway)
+    clip_02_P198 W002: tta=5.3 (approximately 5.3 seconds)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     137
+  Consistency score:      0.863
+  Instability count:      2 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.645 p25=0.822 med=0.875 p75=0.911 max=0.954
+
+--- 3. Safety Relevance ---
+  Safety coverage:        93.9%
+    ⚠ close_vehicle             77/102 (76%)
+    ✓ zone_change               18/20 (90%)
+    ✓ approaching_vehicle       95/101 (94%)
+    ✓ on_crosswalk              55/56 (98%)
+    ✓ has_closing_rate          68/68 (100%)
+    ✓ accelerating              73/73 (100%)
+    ✓ decelerating              69/69 (100%)
+    ✓ with_others               69/69 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    84.0%
+  Full coverage windows:  76/258
+    ✗ social          140/258 (54%)
+    ✗ posture         154/258 (60%)
+    ✓ zone            249/258 (96%)
+    ✓ prior           249/258 (96%)
+    ✓ vehicle         252/258 (98%)
+    ✓ speed           257/258 (100%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      223
+  Contradictions found:   0
+  Contradiction rate:     0.00%
+
+--- 7. Output Quality ---
+  Words per window:       min=38 avg=56 med=56 max=79
+  Sentence compliance:    258/258 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'because': 122, 'meaning': 135, 'therefore': 108, 'despite': 78}
+  Hallucination words:    0 violations
+
+
+===========================================================================
+  Phase 4 Teacher Evaluation Gemini — clip_03 (150 windows)
+===========================================================================
+
+--- 1. Motion Grounding ---
+  Total claims extracted: 1480
+  Supported claims:       1423
+  Grounding rate:         96.1%
+  Hallucination rate:     3.9%
+  Sample unsupported claims:
+    clip_03_P63 W015: zone=roadway (roadway)
+    clip_03_P63 W017: zone=roadway (roadway)
+    clip_03_P63 W018: zone=roadway (roadway)
+    clip_03_P63 W019: zone=roadway (roadway)
+    clip_03_P63 W021: zone=roadway (roadway)
+
+--- 2. Semantic Consistency ---
+  Stable pairs found:     61
+  Consistency score:      0.869
+  Instability count:      1 (similarity < 0.7)
+  Method:                 cosine
+  Distribution: min=0.691 p25=0.841 med=0.876 p75=0.904 max=0.954
+
+--- 3. Safety Relevance ---
+  Safety coverage:        97.3%
+    ✗ zone_change               11/16 (69%)
+    ✓ close_vehicle             39/41 (95%)
+    ✓ decelerating              46/48 (96%)
+    ✓ on_crosswalk              39/39 (100%)
+    ✓ with_others               64/64 (100%)
+    ✓ accelerating              42/42 (100%)
+    ✓ approaching_vehicle       45/45 (100%)
+    ✓ has_closing_rate          34/34 (100%)
+
+--- 4. Completeness ---
+  Mean field coverage:    86.2%
+  Full coverage windows:  54/150
+    ✗ posture         88/150 (59%)
+    ✗ social          101/150 (67%)
+    ✓ vehicle         145/150 (97%)
+    ✓ zone            146/150 (97%)
+    ✓ prior           147/150 (98%)
+    ✓ speed           149/150 (99%)
+
+--- 5. Temporal Coherence ---
+  Consecutive pairs:      125
+  Contradictions found:   0
+  Contradiction rate:     0.00%
+
+--- 7. Output Quality ---
+  Words per window:       min=42 avg=57 med=56 max=82
+  Sentence compliance:    150/150 within 2-3 (100%)
+  Connector types used:   4/4
+  Distribution:           {'therefore': 67, 'despite': 36, 'because': 83, 'meaning': 73}
+  Hallucination words:    0 violations
+
+==========================================================================

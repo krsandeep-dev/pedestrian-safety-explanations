@@ -1,0 +1,268 @@
+camera_id: junction_cam_01
+
+videos:
+  - video_id: clip_01
+    video_path: data/input/cap_97_0.mp4
+  - video_id: clip_02
+    video_path: data/input/cap_98_0.mp4
+  - video_id: clip_03
+    video_path: data/input/cap_99_0.mp4
+
+detector_model: yolo26x.pt
+tracker: botsort.yaml
+det_conf_threshold: 0.20
+
+vehicle_classes:
+  - bicycle
+  - car
+  - motorcycle
+  - bus
+  - truck
+
+pose:
+  config: mmpose/configs/body_2d_keypoint/rtmpose/coco/rtmpose-l_8xb256-420e_aic-coco-384x288.py
+  checkpoint: models/mmpose/rtmpose_checkpoint.pth
+  device: cuda:0
+  keypoint_thr: 0.20
+  keypoints_format: COCO_17
+
+qa:
+  min_track_len_frames: 5
+  interp_max_gap_frames: 8
+  min_visible_joints: 6
+  min_mean_kpt_conf: 0.35
+  jump_bbox_h_factor: 1.75
+  jump_px_min: 20.0
+  kalman:
+    process_var: 3.0
+    meas_var_ankle_midpoint: 4.0
+    meas_var_single_ankle: 9.0
+    meas_var_interpolated: 12.0
+    meas_var_bbox_fallback: 25.0
+
+  location_filter:
+    statue_zone_polygon:
+      - [663, 111]
+      - [626, 114]
+      - [612, 117]
+      - [604, 123]
+      - [670, 70]
+      - [790, 70]
+      - [805, 145]
+      - [650, 145]
+    min_inside_ratio: 0.8
+    
+# NEW: Far-side exclusion zone (out-of-interest area)
+    # Pedestrians whose trajectory falls in these polygons for >50% of frames
+    # are removed from feature computation. Used to ignore pedestrians on the
+    # far side of the road that are not relevant to safety analysis at the
+    # crosswalk of interest.
+    exclusion_zones:
+      - zone_id: far_side_road
+        label: "Far side of road, beyond area of interest"
+        polygon_px:
+          - [364, 40]
+          - [354, 105]
+          - [453, 116]
+          - [549, 103]
+          - [657, 102]
+          - [670, 64]
+          - [791, 62]
+          - [826, 133]
+          - [987, 164]
+          - [1012, 6]
+          - [334, 1]
+
+# ---------------------------------------------------------------------------
+# Homography (pixel -> meters). Populate after calibration.
+# ---------------------------------------------------------------------------
+homography:
+  calibrated: true
+  H_pixel_to_world:
+    - 1.197085575741
+    - -1.909275728397
+    - 288.285482005954
+    - 1.928163995017
+    - 4.019731718427
+    - -1465.502678450402
+    - 0.069315644203
+    - 0.197504483004
+    - 1.0
+  reference_points_pixel:
+    - [193, 272]      
+    - [316, 213]      
+    - [630, 320]    
+    - [445, 430]      
+  reference_points_world_m:
+    - [0.0, 0.0]     
+    - [4.0, 0.0]      
+    - [4.0, 9.6]      
+    - [0.0, 9.6]
+
+# ---------------------------------------------------------------------------
+# CURB EDGES (polylines for distance-to-curb)
+# ---------------------------------------------------------------------------
+curb_edges:
+  - curb_id: curb_road_outer
+    label: "outer road edge (camera side)"
+    points_px:
+      - [35, 687]
+      - [72, 666]
+      - [215, 580]
+      - [400, 465]
+      - [510, 400]
+      - [630, 325]
+      - [670, 303]
+      - [715, 285]
+      - [772, 268]
+      - [828, 258]
+      - [870, 256]
+      - [919, 257]
+      - [958, 260]
+
+  - curb_id: curb_sidewalk_north
+    label: "sidewalk curb (building side)"
+    points_px:
+      - [5, 365]
+      - [131, 297]
+      - [190, 272]
+      - [312, 212]
+      - [392, 172]
+      - [438, 144]
+      - [459, 124]
+
+  - curb_id: curb_island
+    label: "roundabout island perimeter"
+    points_px:
+      - [663, 111]
+      - [626, 114]
+      - [612, 117]
+      - [604, 123]
+      - [604, 131]
+      - [638, 148]
+      - [708, 164]
+      - [790, 177]
+      - [837, 182]
+      - [876, 183]
+      - [897, 175]
+      - [895, 164]
+      - [881, 154]
+      - [862, 144]
+      - [845, 138]
+      - [820, 129]
+
+# ---------------------------------------------------------------------------
+# SCENE ZONES (polygons — tested in order, first match wins)
+# ---------------------------------------------------------------------------
+scene_zones:
+  - zone_id: crosswalk_main
+    zone_type: crosswalk
+    polygon_px:
+      - [448, 436]
+      - [309, 329]
+      - [277, 305]
+      - [190, 272]
+      - [312, 212]
+      - [413, 231]
+      - [490, 257]
+      - [639, 320]
+
+  - zone_id: median_refuge_island
+    zone_type: refuge_island
+    polygon_px:
+      - [531, 185]
+      - [510, 187]
+      - [416, 232]
+      - [264, 313]
+      - [210, 345]
+      - [205, 357]
+      - [223, 359]
+      - [238, 354]
+      - [306, 325]
+      - [481, 257]
+      - [602, 210]
+      - [601, 203]
+
+  - zone_id: roundabout_island
+    zone_type: island_no_access
+    polygon_px:
+      - [670, 70]
+      - [790, 70]
+      - [805, 145]
+      - [650, 145]
+
+  - zone_id: sidewalk
+    zone_type: sidewalk
+    polygon_px:
+      - [35, 687]
+      - [72, 666]
+      - [215, 580]
+      - [400, 465]
+      - [510, 400]
+      - [630, 325]
+      - [670, 303]
+      - [715, 285]
+      - [772, 268]
+      - [828, 258]
+      - [870, 256]
+      - [919, 257]
+      - [958, 260]
+      - [770, 762]
+      - [6, 762]
+
+  - zone_id: sidewalk_north
+    zone_type: sidewalk
+    polygon_px:
+      - [5, 365]
+      - [131, 297]
+      - [190, 272]
+      - [312, 212]
+      - [392, 172]
+      - [438, 144]
+      - [459, 124]
+      - [426, 106]
+      - [359, 102]
+      - [342, 111]
+      - [1, 234]
+
+  - zone_id: roadway
+    zone_type: roadway
+    polygon_px:
+      - [4, 700]
+      - [35, 687]
+      - [72, 666]
+      - [215, 580]
+      - [400, 465]
+      - [510, 400]
+      - [630, 325]
+      - [670, 303]
+      - [715, 285]
+      - [772, 268]
+      - [828, 258]
+      - [870, 256]
+      - [919, 257]
+      - [958, 260]
+      - [979, 158]
+      - [977, 140]
+      - [823, 110]
+      - [779, 100]
+      - [714, 94]
+      - [672, 94]
+      - [636, 95]
+      - [577, 95]
+      - [520, 92]
+      - [433, 88]
+      - [375, 91]
+      - [359, 100]
+      - [436, 108]
+      - [455, 112]
+      - [459, 124]
+      - [438, 144]
+      - [392, 172]
+      - [312, 212]
+      - [190, 272]
+      - [131, 297]
+      - [5, 365]
+
+output:
+  root_dir: data/output_batch

@@ -1,0 +1,51 @@
+{
+  "model": "gemini-2.5-pro",
+  "video_id": "clip_03",
+  "source": "data/output_batch/clip_03/features/gemini_explanations.jsonl",
+  "stats": {
+    "total_windows": 150,
+    "c1_hallucination": {
+      "clean_pct": 100.0,
+      "minor_pct": 0.0,
+      "major_pct": 0.0,
+      "clean_count": 150,
+      "minor_count": 0,
+      "major_count": 0
+    },
+    "c2_ambiguity": {
+      "clear_pct": 99.3,
+      "minor_pct": 0.7,
+      "major_pct": 0.0,
+      "clear_count": 149,
+      "minor_count": 1,
+      "major_count": 0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 96.7,
+      "minor_pct": 3.3,
+      "major_pct": 0.0
+    },
+    "c4_numeric_accuracy_mean_pct": 100.0,
+    "c4_numeric_accuracy_median_pct": 100.0,
+    "c4_perfect_count": 150,
+    "c5_prior_context_referenced_pct": 96.0,
+    "c6_tta": {
+      "applicable_count": 27,
+      "correct_count": 27,
+      "wrong_count": 0,
+      "unstated_count": 0,
+      "correct_pct": 100.0,
+      "correct_pct_of_applicable": 100.0
+    },
+    "c7_overall_quality": {
+      "mean": 4.93,
+      "median": 5,
+      "distribution": {
+        "5": 139,
+        "4": 11
+      },
+      "score_5_pct": 92.7,
+      "score_4_or_5_pct": 100.0
+    }
+  }
+}

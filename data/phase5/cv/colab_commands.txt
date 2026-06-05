@@ -1,0 +1,36 @@
+# After uploading data/phase5/cv/ to Drive, run on Colab:
+
+# Fold 0:
+!python /content/scripts/13_train_lora.py \
+    --train-file {DATA_DIR_DRIVE}/cv/fold_0/train.jsonl \
+    --val-file {DATA_DIR_DRIVE}/cv/fold_0/val.jsonl \
+    --output-dir {LOCAL_MODEL}_fold_0 \
+    --epochs 3 --batch-size 4 --lr 2e-4 --seed 42
+
+# Fold 1:
+!python /content/scripts/13_train_lora.py \
+    --train-file {DATA_DIR_DRIVE}/cv/fold_1/train.jsonl \
+    --val-file {DATA_DIR_DRIVE}/cv/fold_1/val.jsonl \
+    --output-dir {LOCAL_MODEL}_fold_1 \
+    --epochs 3 --batch-size 4 --lr 2e-4 --seed 42
+
+# Fold 2:
+!python /content/scripts/13_train_lora.py \
+    --train-file {DATA_DIR_DRIVE}/cv/fold_2/train.jsonl \
+    --val-file {DATA_DIR_DRIVE}/cv/fold_2/val.jsonl \
+    --output-dir {LOCAL_MODEL}_fold_2 \
+    --epochs 3 --batch-size 4 --lr 2e-4 --seed 42
+
+# Fold 3:
+!python /content/scripts/13_train_lora.py \
+    --train-file {DATA_DIR_DRIVE}/cv/fold_3/train.jsonl \
+    --val-file {DATA_DIR_DRIVE}/cv/fold_3/val.jsonl \
+    --output-dir {LOCAL_MODEL}_fold_3 \
+    --epochs 3 --batch-size 4 --lr 2e-4 --seed 42
+
+# Fold 4:
+!python /content/scripts/13_train_lora.py \
+    --train-file {DATA_DIR_DRIVE}/cv/fold_4/train.jsonl \
+    --val-file {DATA_DIR_DRIVE}/cv/fold_4/val.jsonl \
+    --output-dir {LOCAL_MODEL}_fold_4 \
+    --epochs 3 --batch-size 4 --lr 2e-4 --seed 42

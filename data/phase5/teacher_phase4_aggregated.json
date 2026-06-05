@@ -1,0 +1,29 @@
+{
+  "total_windows": 1832,
+  "source_clips": [
+    "clip_01",
+    "clip_02",
+    "clip_03"
+  ],
+  "source_files": [
+    "data\\output_batch\\clip_01\\features\\annotations01_summary.json",
+    "data\\output_batch\\clip_02\\features\\annotations02_summary.json",
+    "data\\output_batch\\clip_03\\features\\annotations03_summary.json"
+  ],
+  "c1_hallucination": {
+    "clean_pct": 98.34585152838427,
+    "minor_pct": 1.6541484716157204,
+    "major_pct": 0.0
+  },
+  "c3_missing_safety": {
+    "complete_pct": 99.86593886462882,
+    "minor_pct": 0.13406113537117906,
+    "major_pct": 0.0
+  },
+  "c4_numeric_accuracy_mean_pct": 99.8140829694323,
+  "c5_prior_context_referenced_pct": 98.42259825327511,
+  "c7_overall_quality": {
+    "mean": 4.969770742358078,
+    "score_4_or_5_pct": 99.94268558951966
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "field_map": {
+    "serialized_field": "input_text",
+    "teacher_field": "teacher_explanation",
+    "track_field": "track_id",
+    "window_field": "window_id",
+    "c7_field": "c7_overall_quality",
+    "c1_field": "c1_hallucination_score",
+    "c3_field": "c3_missing_score"
+  },
+  "total_input_windows": 1832,
+  "kept": 1815,
+  "dropped_low_quality": 17,
+  "dropped_missing_explanation": 0,
+  "dropped_missing_serialized": 0,
+  "dropped_missing_track": 0,
+  "dropped_missing_quality": 0,
+  "dropped_unparseable": 0,
+  "per_clip_kept": {
+    "clip_01": 1413,
+    "clip_02": 255,
+    "clip_03": 147
+  },
+  "per_clip_dropped": {
+    "clip_01": 11,
+    "clip_02": 3,
+    "clip_03": 3
+  },
+  "quality_distribution_kept": {
+    "5": 1413,
+    "4": 402,
+    "3": 0
+  },
+  "quality_distribution_dropped": {
+    "5": 0,
+    "4": 0,
+    "3": 17
+  },
+  "tracks_total": 232,
+  "tracks_after_filter": 232,
+  "quality_threshold": 4,
+  "split_pct": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "seed": 42
+}

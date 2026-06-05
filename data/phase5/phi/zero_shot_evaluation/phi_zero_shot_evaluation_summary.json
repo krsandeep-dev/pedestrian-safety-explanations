@@ -1,0 +1,122 @@
+{
+  "n_predictions": 176,
+  "predictions_file": "data\\phase5\\phi_baselines\\zero_shot_predictions.jsonl",
+  "layer_1_similarity": {
+    "bertscore": {
+      "raw": {
+        "precision_mean": 0.8339148163795471,
+        "recall_mean": 0.8711025714874268,
+        "f1_mean": 0.8519777059555054,
+        "f1_median": 0.8471190333366394,
+        "f1_p10": 0.834206223487854,
+        "f1_p90": 0.8826492428779602
+      },
+      "rescaled": {
+        "f1_mean": 0.12295670062303543,
+        "f1_median": 0.09416887164115906,
+        "note": "Rescaled with baseline: 0 = no semantic relationship, 1 = identical. Recommended for paper-grade reporting."
+      }
+    },
+    "rouge_l": {
+      "f1_mean": 0.25939273061576956,
+      "f1_median": 0.2546438396653252,
+      "f1_stdev": 0.04209160070589943
+    },
+    "bleu_4": {
+      "bleu_4": 0.03199981022383543
+    },
+    "meteor": {
+      "mean": 0.24597829103010346,
+      "median": 0.2373370223688404,
+      "stdev": 0.051469753010123666,
+      "n": 176
+    }
+  },
+  "layer_2_phase4_framework": {
+    "total_windows": 176,
+    "c1_hallucination": {
+      "clean_pct": 96.5909090909091,
+      "clean_wilson_ci": {
+        "estimate": 96.5909090909091,
+        "lower": 92.76294403358443,
+        "upper": 98.42841547389327,
+        "width": 5.665471440308819,
+        "n": 176
+      },
+      "minor_pct": 3.409090909090909,
+      "major_pct": 0.0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 74.43181818181819,
+      "complete_wilson_ci": {
+        "estimate": 74.43181818181817,
+        "lower": 67.51272467638896,
+        "upper": 80.30713457753225,
+        "width": 12.794409901143295,
+        "n": 176
+      },
+      "minor_pct": 23.295454545454547,
+      "major_pct": 2.272727272727273
+    },
+    "c4_numeric_accuracy_mean_pct": 99.65227272727273,
+    "c5_prior_context_referenced_pct": 40.34090909090909,
+    "c5_wilson_ci": {
+      "estimate": 40.340909090909086,
+      "lower": 33.37421964022137,
+      "upper": 47.720254608228366,
+      "width": 14.346034968006999,
+      "n": 176
+    },
+    "c6_tta": {
+      "applicable_count": 48,
+      "correct_count": 0,
+      "wrong_count": 0,
+      "unstated_count": 48,
+      "correct_pct": null,
+      "correct_wilson_ci": null,
+      "correct_pct_of_applicable": 0.0
+    },
+    "c7_overall_quality": {
+      "mean": 4.090909090909091,
+      "median": 4.0,
+      "score_4_or_5_pct": 72.1590909090909,
+      "score_4_or_5_wilson_ci": {
+        "estimate": 72.1590909090909,
+        "lower": 65.11781286540517,
+        "upper": 78.25368738815128,
+        "width": 13.135874522746105,
+        "n": 176
+      }
+    }
+  },
+  "student_annotations_path": "data\\phase5\\phi\\zero_shot_evaluation\\student_annotations.jsonl",
+  "layer_2_cross_model_agreement": {
+    "cosine_mean": 0.7171100974082947,
+    "cosine_median": 0.7127223014831543,
+    "cosine_p10": 0.6304154098033905,
+    "cosine_p90": 0.8114727437496185
+  },
+  "layer_3_distillation": {
+    "grounding_delta": {
+      "student_clean_pct": 96.5909090909091,
+      "teacher_clean_pct": 98.34585152838427,
+      "delta_pct": -1.7549424374751794,
+      "interpretation": "OK: student preserved teacher grounding (within 3pp)"
+    },
+    "format_compliance": {
+      "sentence_count_in_range_pct": 36.36363636363637,
+      "sentence_count_mean": 5.426136363636363,
+      "sentence_count_median": 6.0,
+      "word_count_mean": 120.82954545454545,
+      "hedging_present_pct": 78.97727272727273
+    },
+    "latency": {
+      "median_ms": 8055.003523826599,
+      "mean_ms": 7751.695298335769,
+      "p95_ms": 8096.354722976685,
+      "p99_ms": 8120.213270187378,
+      "n_samples": 176,
+      "note": "Latencies measured on Colab GPU during prediction generation. Local CPU inference will be substantially slower; quantized GGUF inference on CPU should be reported separately."
+    }
+  }
+}

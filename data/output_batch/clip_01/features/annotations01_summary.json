@@ -1,0 +1,51 @@
+{
+  "model": "claude-sonnet-4-6",
+  "video_id": "clip_01",
+  "source": "data/output_batch/clip_01/features/teacher_explanations.jsonl",
+  "stats": {
+    "total_windows": 1424,
+    "c1_hallucination": {
+      "clean_pct": 98.3,
+      "minor_pct": 1.7,
+      "major_pct": 0.0,
+      "clean_count": 1400,
+      "minor_count": 24,
+      "major_count": 0
+    },
+    "c2_ambiguity": {
+      "clear_pct": 99.9,
+      "minor_pct": 0.1,
+      "major_pct": 0.0,
+      "clear_count": 1423,
+      "minor_count": 1,
+      "major_count": 0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 99.9,
+      "minor_pct": 0.1,
+      "major_pct": 0.0
+    },
+    "c4_numeric_accuracy_mean_pct": 99.8,
+    "c4_numeric_accuracy_median_pct": 100.0,
+    "c4_perfect_count": 1400,
+    "c5_prior_context_referenced_pct": 98.4,
+    "c6_tta": {
+      "applicable_count": 396,
+      "correct_count": 396,
+      "wrong_count": 0,
+      "unstated_count": 0,
+      "correct_pct": 100.0,
+      "correct_pct_of_applicable": 100.0
+    },
+    "c7_overall_quality": {
+      "mean": 4.97,
+      "median": 5,
+      "distribution": {
+        "5": 1376,
+        "4": 48
+      },
+      "score_5_pct": 96.6,
+      "score_4_or_5_pct": 100.0
+    }
+  }
+}

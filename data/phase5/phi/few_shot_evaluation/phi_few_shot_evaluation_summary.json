@@ -1,0 +1,128 @@
+{
+  "n_predictions": 176,
+  "predictions_file": "data\\phase5\\phi_baselines\\few_shot_predictions.jsonl",
+  "layer_1_similarity": {
+    "bertscore": {
+      "raw": {
+        "precision_mean": 0.9218359589576721,
+        "recall_mean": 0.9226650595664978,
+        "f1_mean": 0.9222127795219421,
+        "f1_median": 0.9222133159637451,
+        "f1_p10": 0.9071045517921448,
+        "f1_p90": 0.9372809529304504
+      },
+      "rescaled": {
+        "f1_mean": 0.5391054153442383,
+        "f1_median": 0.5391080975532532,
+        "note": "Rescaled with baseline: 0 = no semantic relationship, 1 = identical. Recommended for paper-grade reporting."
+      }
+    },
+    "rouge_l": {
+      "f1_mean": 0.47192765228015343,
+      "f1_median": 0.46617033049952217,
+      "f1_stdev": 0.07402510381159746
+    },
+    "bleu_4": {
+      "bleu_4": 0.24634964660458206
+    },
+    "meteor": {
+      "mean": 0.4673454192050572,
+      "median": 0.46626575497513845,
+      "stdev": 0.08845457940164493,
+      "n": 176
+    }
+  },
+  "layer_2_phase4_framework": {
+    "total_windows": 176,
+    "c1_hallucination": {
+      "clean_pct": 89.20454545454545,
+      "clean_wilson_ci": {
+        "estimate": 89.20454545454545,
+        "lower": 83.7549319867377,
+        "upper": 92.9792607695545,
+        "width": 9.224328782816796,
+        "n": 176
+      },
+      "minor_pct": 10.795454545454545,
+      "major_pct": 0.0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 85.79545454545455,
+      "complete_wilson_ci": {
+        "estimate": 85.79545454545455,
+        "lower": 79.87165869518574,
+        "upper": 90.1899955605593,
+        "width": 10.318336865373558,
+        "n": 176
+      },
+      "minor_pct": 13.636363636363637,
+      "major_pct": 0.5681818181818182
+    },
+    "c4_numeric_accuracy_mean_pct": 98.97784090909092,
+    "c5_prior_context_referenced_pct": 97.1590909090909,
+    "c5_wilson_ci": {
+      "estimate": 97.1590909090909,
+      "lower": 93.52287342904869,
+      "upper": 98.78057582852017,
+      "width": 5.25770239947148,
+      "n": 176
+    },
+    "c6_tta": {
+      "applicable_count": 48,
+      "correct_count": 13,
+      "wrong_count": 4,
+      "unstated_count": 31,
+      "correct_pct": 76.47058823529412,
+      "correct_wilson_ci": {
+        "estimate": 76.47058823529412,
+        "lower": 52.73775411082839,
+        "upper": 90.44511092832406,
+        "width": 37.70735681749566,
+        "n": 17
+      },
+      "correct_pct_of_applicable": 27.083333333333332
+    },
+    "c7_overall_quality": {
+      "mean": 4.693181818181818,
+      "median": 5.0,
+      "score_4_or_5_pct": 97.72727272727273,
+      "score_4_or_5_wilson_ci": {
+        "estimate": 97.72727272727273,
+        "lower": 94.30281041261745,
+        "upper": 99.11272859504263,
+        "width": 4.809918182425186,
+        "n": 176
+      }
+    }
+  },
+  "student_annotations_path": "data\\phase5\\phi\\few_shot_evaluation\\student_annotations.jsonl",
+  "layer_2_cross_model_agreement": {
+    "cosine_mean": 0.9045274257659912,
+    "cosine_median": 0.9097447991371155,
+    "cosine_p10": 0.8671466410160065,
+    "cosine_p90": 0.9419615268707275
+  },
+  "layer_3_distillation": {
+    "grounding_delta": {
+      "student_clean_pct": 89.20454545454545,
+      "teacher_clean_pct": 98.34585152838427,
+      "delta_pct": -9.14130607383882,
+      "interpretation": "WARNING: student grounding more than 3pp below teacher; Gudibande failure mode (style mimicry without factuality)"
+    },
+    "format_compliance": {
+      "sentence_count_in_range_pct": 98.86363636363636,
+      "sentence_count_mean": 3.0568181818181817,
+      "sentence_count_median": 3.0,
+      "word_count_mean": 82.77272727272727,
+      "hedging_present_pct": 1.7045454545454546
+    },
+    "latency": {
+      "median_ms": 5431.963920593262,
+      "mean_ms": 5422.470771453597,
+      "p95_ms": 6932.49773979187,
+      "p99_ms": 7560.91046333313,
+      "n_samples": 176,
+      "note": "Latencies measured on Colab GPU during prediction generation. Local CPU inference will be substantially slower; quantized GGUF inference on CPU should be reported separately."
+    }
+  }
+}

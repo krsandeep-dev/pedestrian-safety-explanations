@@ -1,0 +1,128 @@
+{
+  "n_predictions": 364,
+  "predictions_file": "data\\phase5\\cv\\fold_4\\student_predictions.jsonl",
+  "layer_1_similarity": {
+    "bertscore": {
+      "raw": {
+        "precision_mean": 0.9440203905105591,
+        "recall_mean": 0.9390945434570312,
+        "f1_mean": 0.941515326499939,
+        "f1_median": 0.9409388303756714,
+        "f1_p10": 0.9255824685096741,
+        "f1_p90": 0.9588475823402405
+      },
+      "rescaled": {
+        "f1_mean": 0.6534737348556519,
+        "f1_median": 0.6500581502914429,
+        "note": "Rescaled with baseline: 0 = no semantic relationship, 1 = identical. Recommended for paper-grade reporting."
+      }
+    },
+    "rouge_l": {
+      "f1_mean": 0.5995314612299583,
+      "f1_median": 0.5955056179775281,
+      "f1_stdev": 0.0955536812445812
+    },
+    "bleu_4": {
+      "bleu_4": 0.39978227584709397
+    },
+    "meteor": {
+      "mean": 0.5933881838312173,
+      "median": 0.5887599637936932,
+      "stdev": 0.09971817728848961,
+      "n": 364
+    }
+  },
+  "layer_2_phase4_framework": {
+    "total_windows": 364,
+    "c1_hallucination": {
+      "clean_pct": 98.35164835164835,
+      "clean_wilson_ci": {
+        "estimate": 98.35164835164835,
+        "lower": 96.450941181895,
+        "upper": 99.2424224833348,
+        "width": 2.7914813014398114,
+        "n": 364
+      },
+      "minor_pct": 1.6483516483516483,
+      "major_pct": 0.0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 99.17582417582418,
+      "complete_wilson_ci": {
+        "estimate": 99.17582417582418,
+        "lower": 97.60517764499416,
+        "upper": 99.71932290089299,
+        "width": 2.1141452558988263,
+        "n": 364
+      },
+      "minor_pct": 0.8241758241758241,
+      "major_pct": 0.0
+    },
+    "c4_numeric_accuracy_mean_pct": 99.85219780219781,
+    "c5_prior_context_referenced_pct": 96.97802197802197,
+    "c5_wilson_ci": {
+      "estimate": 96.97802197802197,
+      "lower": 94.67043254273031,
+      "upper": 98.3043696547373,
+      "width": 3.633937112006982,
+      "n": 364
+    },
+    "c6_tta": {
+      "applicable_count": 112,
+      "correct_count": 109,
+      "wrong_count": 3,
+      "unstated_count": 0,
+      "correct_pct": 97.32142857142857,
+      "correct_wilson_ci": {
+        "estimate": 97.32142857142857,
+        "lower": 92.41932640734014,
+        "upper": 99.08493458353014,
+        "width": 6.665608176190007,
+        "n": 112
+      },
+      "correct_pct_of_applicable": 97.32142857142857
+    },
+    "c7_overall_quality": {
+      "mean": 4.936813186813187,
+      "median": 5.0,
+      "score_4_or_5_pct": 99.72527472527473,
+      "score_4_or_5_wilson_ci": {
+        "estimate": 99.72527472527473,
+        "lower": 98.46043611411707,
+        "upper": 99.95148901887498,
+        "width": 1.4910529047579026,
+        "n": 364
+      }
+    }
+  },
+  "student_annotations_path": "data\\phase5\\cv\\fold_4\\evaluation\\student_annotations.jsonl",
+  "layer_2_cross_model_agreement": {
+    "cosine_mean": 0.9309979677200317,
+    "cosine_median": 0.9338788986206055,
+    "cosine_p10": 0.8932384014129638,
+    "cosine_p90": 0.9633510410785675
+  },
+  "layer_3_distillation": {
+    "grounding_delta": {
+      "student_clean_pct": 98.35164835164835,
+      "teacher_clean_pct": 98.34585152838427,
+      "delta_pct": 0.005796823264077489,
+      "interpretation": "OK: student preserved teacher grounding (within 3pp)"
+    },
+    "format_compliance": {
+      "sentence_count_in_range_pct": 100.0,
+      "sentence_count_mean": 2.8543956043956045,
+      "sentence_count_median": 3.0,
+      "word_count_mean": 76.17857142857143,
+      "hedging_present_pct": 0.0
+    },
+    "latency": {
+      "median_ms": 8841.195583343506,
+      "mean_ms": 8732.458969393929,
+      "p95_ms": 10607.919454574585,
+      "p99_ms": 10893.15414428711,
+      "n_samples": 364,
+      "note": "Latencies measured on Colab GPU during prediction generation. Local CPU inference will be substantially slower; quantized GGUF inference on CPU should be reported separately."
+    }
+  }
+}

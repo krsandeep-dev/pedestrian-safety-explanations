@@ -1,0 +1,26 @@
+[
+  {
+    "window_id": "clip_01_W012",
+    "track_id": "clip_01_P181",
+    "prompt": "clip_01_P181 | t=602.6\u2013603.7s | WALKING at 1.2 m/s on crosswalk | posture: walking | torso slightly leaning (12\u00b0) | curb: 2.6\u21921.9m [NEAR_CURB] | crosswalk: 0.0m [ON_CROSSWALK] | vehicle: V522 (car) 14...",
+    "completion": "After 4.3 seconds of crossing, the pedestrian and group of 9 continue at 1.2 m/s with a consistent 12\u00b0 torso lean and no stops or direction changes, meaning uninterrupted forward progress has reduced ..."
+  },
+  {
+    "window_id": "clip_01_W051",
+    "track_id": "clip_01_P104",
+    "prompt": "clip_01_P104 | t=424.2\u2013424.6s | WALKING at 0.3 m/s DECELERATING (0.3\u21920.1 m/s) on building-side sidewalk | posture: walking (changed from walking at t=424.6s) | curb: 1.4m [NEAR_CURB] | crosswalk: 6.8m...",
+    "completion": "After 50.8 seconds of standing on the building-side sidewalk, the pedestrian with group_1 is now walking and decelerating from 0.3 to 0.1 m/s at 1.4m from the curb, meaning this 0.4-second window capt..."
+  },
+  {
+    "window_id": "clip_01_W004",
+    "track_id": "clip_01_P409",
+    "prompt": "clip_01_P409 | t=1004.6\u20131007.0s | WALKING at 0.4 m/s DECELERATING (0.5\u21920.3 m/s) on camera-side sidewalk | posture: standing (changed from walking at t=1005.4s) | torso upright | curb: 2.8m [ON_ROAD] |...",
+    "completion": "After 0.9 seconds of standing on the camera-side sidewalk, the pedestrian\u2014one of a 7-person group\u2014decelerated from 0.5 to 0.3 m/s and transitioned from walking to a standing posture at t=1005.4s, mean..."
+  },
+  {
+    "window_id": "clip_01_W001",
+    "track_id": "clip_01_P362",
+    "prompt": "clip_01_P362 | t=919.0\u2013920.8s | RUNNING at 3.1 m/s on camera-side sidewalk | posture: running (changed from walking at t=920.3s) | torso upright | curb: 1.1\u21920.6m [NEAR_CURB] | crosswalk: 5.4\u21920.8m [APP...",
+    "completion": "After 0.0 seconds of standing on the camera-side sidewalk, the pedestrian transitioned from walking to running at t=920.3s and is now alone at 3.1 m/s, reducing the crosswalk edge distance from 5.4m t..."
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "n_predictions": 305,
+  "predictions_file": "data\\phase5\\cv\\fold_3\\student_predictions.jsonl",
+  "layer_1_similarity": {
+    "bertscore": {
+      "raw": {
+        "precision_mean": 0.9443487524986267,
+        "recall_mean": 0.9406312108039856,
+        "f1_mean": 0.9424536824226379,
+        "f1_median": 0.9423789978027344,
+        "f1_p10": 0.9269325137138367,
+        "f1_p90": 0.9562694430351257
+      },
+      "rescaled": {
+        "f1_mean": 0.659033477306366,
+        "f1_median": 0.6585912704467773,
+        "note": "Rescaled with baseline: 0 = no semantic relationship, 1 = identical. Recommended for paper-grade reporting."
+      }
+    },
+    "rouge_l": {
+      "f1_mean": 0.5979399082811178,
+      "f1_median": 0.5957446808510638,
+      "f1_stdev": 0.08895450845459194
+    },
+    "bleu_4": {
+      "bleu_4": 0.40781070050938145
+    },
+    "meteor": {
+      "mean": 0.5992993446425074,
+      "median": 0.6006422978134764,
+      "stdev": 0.08878242166615422,
+      "n": 305
+    }
+  },
+  "layer_2_phase4_framework": {
+    "total_windows": 305,
+    "c1_hallucination": {
+      "clean_pct": 98.68852459016394,
+      "clean_wilson_ci": {
+        "estimate": 98.68852459016394,
+        "lower": 96.67695053067669,
+        "upper": 99.48885096756707,
+        "width": 2.8119004368903884,
+        "n": 305
+      },
+      "minor_pct": 1.3114754098360655,
+      "major_pct": 0.0
+    },
+    "c3_missing_safety": {
+      "complete_pct": 99.01639344262296,
+      "complete_wilson_ci": {
+        "estimate": 99.01639344262296,
+        "lower": 97.14844456088578,
+        "upper": 99.6649380922283,
+        "width": 2.516493531342502,
+        "n": 305
+      },
+      "minor_pct": 0.9836065573770492,
+      "major_pct": 0.0
+    },
+    "c4_numeric_accuracy_mean_pct": 99.81901639344262,
+    "c5_prior_context_referenced_pct": 97.70491803278688,
+    "c5_wilson_ci": {
+      "estimate": 97.70491803278688,
+      "lower": 95.33913424907445,
+      "upper": 98.8839237845583,
+      "width": 3.5447895354838446,
+      "n": 305
+    },
+    "c6_tta": {
+      "applicable_count": 98,
+      "correct_count": 94,
+      "wrong_count": 3,
+      "unstated_count": 1,
+      "correct_pct": 96.90721649484536,
+      "correct_wilson_ci": {
+        "estimate": 96.90721649484536,
+        "lower": 91.29785098835845,
+        "upper": 98.9426846635947,
+        "width": 7.644833675236258,
+        "n": 97
+      },
+      "correct_pct_of_applicable": 95.91836734693878
+    },
+    "c7_overall_quality": {
+      "mean": 4.944262295081967,
+      "median": 5,
+      "score_4_or_5_pct": 99.67213114754098,
+      "score_4_or_5_wilson_ci": {
+        "estimate": 99.672131147541,
+        "lower": 98.16644384124683,
+        "upper": 99.94210112160792,
+        "width": 1.7756572803610777,
+        "n": 305
+      }
+    }
+  },
+  "student_annotations_path": "data\\phase5\\cv\\fold_3\\evaluation\\student_annotations.jsonl",
+  "layer_2_cross_model_agreement": {
+    "cosine_mean": 0.9319126009941101,
+    "cosine_median": 0.9378088712692261,
+    "cosine_p10": 0.8954984664916992,
+    "cosine_p90": 0.9618865251541138
+  },
+  "layer_3_distillation": {
+    "grounding_delta": {
+      "student_clean_pct": 98.68852459016394,
+      "teacher_clean_pct": 98.34585152838427,
+      "delta_pct": 0.3426730617796636,
+      "interpretation": "OK: student preserved teacher grounding (within 3pp)"
+    },
+    "format_compliance": {
+      "sentence_count_in_range_pct": 100.0,
+      "sentence_count_mean": 2.8721311475409834,
+      "sentence_count_median": 3,
+      "word_count_mean": 76.48196721311476,
+      "hedging_present_pct": 0.0
+    },
+    "latency": {
+      "median_ms": 8765.68603515625,
+      "mean_ms": 8745.813117261792,
+      "p95_ms": 10674.148559570312,
+      "p99_ms": 11091.658115386963,
+      "n_samples": 305,
+      "note": "Latencies measured on Colab GPU during prediction generation. Local CPU inference will be substantially slower; quantized GGUF inference on CPU should be reported separately."
+    }
+  }
+}
